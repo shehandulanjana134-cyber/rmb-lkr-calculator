@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>RMB → LKR Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f9f9f9; }
+        input, button { padding: 10px; margin: 5px 0; width: 100%; font-size: 16px; }
+        button { background-color: #4CAF50; color: white; border: none; cursor: pointer; }
+        button:hover { background-color: #45a049; }
+        #result { font-size: 18px; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+<h2>RMB → LKR Calculator</h2>
+
+<label>Total Bill in RMB:</label>
+<input type="number" id="rmb" placeholder="Enter RMB">
+
+<label>RMB → LKR Rate:</label>
+<input type="number" id="rate" placeholder="Enter rate">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+
+<script>
+function calculate() {
+    var rmb = parseFloat(document.getElementById('rmb').value);
+    var rate = parseFloat(document.getElementById('rate').value);
+
+    if (!isNaN(rmb) && !isNaN(rate)) {
+        var totalLkr = rmb * rate;
+        document.getElementById('result').innerHTML = 
+            "Total in LKR: " + totalLkr.toFixed(2);
+    } else {
+        document.getElementById('result').innerHTML = "Please enter valid numbers";
+    }
+}
+</script>
+</body>
+</html>
